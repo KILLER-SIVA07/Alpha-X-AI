@@ -1,0 +1,75 @@
+ALPHA X PERSONAL AI  |  Windows quick start
+
+You can run Alpha X Personal AI without opening Skydive. No sign-in or installation is needed.
+
+START
+1. Press Windows + E to open File Explorer. Paste the following folder into
+   the address bar and press Enter.
+
+   C:\Users\DELL\Documents\Skydive\AI-assistant
+
+2. Double-click "Start Desk.cmd". If extensions are hidden, look for
+   "Start Desk" with the type Windows Command Script. Keep its window open.
+3. Wait for "Alpha X Personal AI running". Your browser should open. If it doesn't, type
+   http://localhost:8732/ into the browser on this PC.
+4. Click Pair this browser. Wait for the Alpha X console to ask, type the
+   eight digits shown in your browser into that console and press Enter.
+   Never enter a password or key here. Pairing lasts up to an hour.
+5. Try "important 2030-05-20 14:30 Project review" in Local assistant mode.
+   Open Plan to see the saved event. To remove it, choose Remove and
+   approve the removal in Chat.
+
+OPTIONAL PRIVATE AI (only after separate approval)
+Read md\LIVE-SETUP.md first. Stop Start Desk, then double-click "Start Private AI.cmd".
+Keys go only in the masked KEY prompt. No key file or chat entry is needed.
+Each AI turn requires its eight digits in the console. When idle press S for
+caps or Q to clear the temporary keys and stop. Accounts stay disconnected.
+
+STOP (Start Desk.cmd)
+Copy drafts first. Use Lock this session in the footer and close other tabs. Return to the Alpha X command window
+and press Enter once. Wait for that window to close, then close the browser
+tab. Closing just the tab leaves Alpha X Personal AI running.
+
+WHAT WORKS TODAY
+Local commands, calendar planning, simple text and limited PDF summaries,
+and draft review work locally. This launcher keeps AI providers off.
+Wikipedia and public news need internet. News checks are off by default
+and only run while the tab is open. Voice is optional and may send audio
+to your browser's speech service.
+
+Open Accounts in Chat to see the selected Gmail address and the verified
+LinkedIn member. Sign in to Alpha X with Google first in a configured
+private session. Then use Add Gmail account for each intended mailbox or
+Connect LinkedIn profile for one personal profile. No real email, posting, invitations or account
+changes happen. LinkedIn drafts and image previews stay local. There is no
+AI illustration, external calendar sync, reminder alert or hosting. Daily brief creates a local headline graphic. See md\DAILY-POSTS.md for review steps. See md\CONNECTIONS.md for the optional private mode.
+
+IF SOMETHING GOES WRONG
+- Busy port 8732: close the new error window. Look for the original Alpha X
+  window. If you recognize it, use that session or stop it with Enter and
+  try again. Otherwise ask a developer for help. Do not stop other programs.
+- Missing files, compiler error or Windows warning: keep all files together.
+  Ask a developer to check the folder. Do not bypass security warnings.
+- Blank page: check for "Alpha X Personal AI running", use the exact address above and
+  refresh. Do not double-click index.html or share the address publicly.
+- Calendar error: click Refresh in Plan. If it persists, stop Alpha X and
+  preserve the calendar file for help. Do not delete it.
+
+SAVED WORK
+The separate project plan is here:
+C:\Users\DELL\Documents\Skydive\Personal AI Assistant - Plan.docx
+
+Calendar events are stored separately in the project folder:
+.desk-local\calendar.json
+New saves use Windows protection. Keep the Windows profile and backups.
+If an old calendar is locked, stop and read md\SECURITY.md before migration. Do not delete or rename the file.
+
+FOR THE NEXT DEVELOPER
+Read md\README.md, md\CONNECTIONS.md and md\AUDIT.md. Rebuild with build.cmd, then run backend\bin\Desk.exe test
+and backend\bin\Desk.exe calendar-test. Verify the browser and voice UI with permission.
+Before hosting, replace the prototype server and add secure sign-in,
+per-user storage and server-enforced approvals. Keep connectors off until
+separately authorized. Never publish this folder or the calendar file.
+
+
+

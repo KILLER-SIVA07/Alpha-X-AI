@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="alpha-view" content="ALPHA_VIEW_GENERATION">
+<title>Alpha X Personal AI</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<main><header><strong>Alpha X Personal AI</strong><button type="button" data-page="mail">Accounts</button><small id="connectionSummary">Signed out</small><small id="status">Checking AI…</small><button id="pause" aria-pressed="false"><svg aria-hidden="true" focusable="false" class="icon i-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><svg aria-hidden="true" focusable="false" class="icon i-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg><span id="pauseLabel">Pause automation</span></button><button data-page="activity"><svg aria-hidden="true" focusable="false" class="icon i-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Activity</span></button></header>
+<button id="updateBanner" data-page="news" hidden aria-live="polite">View LinkedIn updates</button>
+<section hidden id="activity"><h1>Activity</h1><p>Last 40 events in this tab. No message content or addresses. Pause stops future daily and post checks. Requests in progress can finish.</p><button data-page="news">View post updates</button> <button id="clear">Clear history</button><ol id="events"></ol></section>
+<section id="chat">
+<div id="thread"><div id="messages" role="log" aria-label="Chat and review requests" aria-live="polite"><div id="welcome"><h1>What would you like to do?</h1>
+<p>Choose a task or type a message below.</p>
+<div class="shortcuts"><button id="sample"><svg aria-hidden="true" focusable="false" class="icon i-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Look up a topic on Wikipedia</button><button data-page="mail"><svg aria-hidden="true" focusable="false" class="icon i-inbox" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Manage email accounts</button><button data-page="news"><svg aria-hidden="true" focusable="false" class="icon i-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Prepare a news draft</button></div></div></div>
+</div>
+<div class="box">
+<small id="fileStatus" role="status"></small><div id="attachment" hidden><details><summary id="filename"></summary><div id="photoPreview"></div><pre id="preview" tabindex="0" aria-label="Extracted text"></pre></details>
+<label><input type="checkbox" id="include"> Include preview in next AI request</label>
+<button id="remove">Remove file</button></div>
+<textarea id="prompt" rows="3" maxlength="4000" placeholder="Ask a question or give Alpha X a task" aria-label="Your message" aria-describedby="hint"></textarea>
+<div class="row" id="tools">
+<button id="talk"><svg aria-hidden="true" focusable="false" class="icon i-mic" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg><span id="voiceLabel">Voice</span></button><select aria-label="Speech language" id="lang"><option value="en-IN">English</option><option value="ta-IN">தமிழ்</option></select><button id="attach" aria-label="Attach a document or photo" aria-controls="attachment"><svg aria-hidden="true" focusable="false" class="icon i-paperclip" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>File</button><input hidden type="file" id="file" accept=".txt,.md,.csv,.pdf,.png,.jpg,.jpeg"><button id="ask" class="primary">Ask<svg aria-hidden="true" focusable="false" class="icon i-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button></div>
+<button id="clearAiContext" type="button" hidden>Clear AI context</button><small id="speech" role="status"></small><small id="hint"></small></div></section>
+<section hidden id="mail"><div id="mailLive">
+<h1>Connected accounts</h1><p role="status" id="accountState">Checking the Alpha X session…</p>
+<div class="row"><button class="primary" id="login" disabled>Sign in to Alpha X with Google</button><button id="logout" hidden>Sign out of Alpha X</button><button id="checkAccounts">Refresh status</button></div>
+<h2 id="linkedinAccountHeading" tabindex="-1">LinkedIn</h2>
+<p id="liState" role="status">LinkedIn disconnected.</p>
+<div class="row"><button id="linkIdentity" disabled>Connect LinkedIn profile</button><button id="forgetIdentity" hidden>Disconnect LinkedIn</button></div>
+<h2>Gmail</h2>
+<p id="gmailIdentity" role="status">Gmail · No mailbox selected</p>
+<button id="addMail" disabled>Add Gmail account</button>
+<p>Each account starts with header access after consent. Moving messages to Trash or Spam requires review in Chat.</p>
+<label><input id="mailRenewal" type="checkbox" disabled> Request offline access for the next Gmail consent only</label>
+<small>Optional. Keep the refresh token protected in memory until sign-out or session expiry. Renewal requires review in Chat. No background access.</small>
+<label>Selected Gmail account<select id="liveMailbox" disabled><option>No connected mailboxes</option></select></label>
+<p role="status" id="mailRights">Additional access is disabled.</p>
+<p role="status" id="mailHealth"></p>
+<div class="row"><button id="inboxWatch" disabled>Enable five-minute Inbox checks</button><p id="inboxWatchStatus" role="status">Inbox checks are off.</p></div>
+<div class="row"><button id="mailRenew" disabled>Review renewal</button><button id="mailReconnect" disabled>Reconnect selected</button><button id="mailRevoke" disabled>Review Google revocation</button></div>
+<div class="row"><button id="readMail" disabled>Review Inbox headers</button><button id="trashList" disabled>Review Trash headers</button><button id="spamList" disabled>Review Spam headers</button><button id="forgetMail" disabled>Disconnect selected account</button></div>
+<details id="mailOptions" hidden><summary>Change access for this mailbox</summary>
+<label>New access<select id="mailGrant">
+<option value="gmailRead">Read messages</option><option value="gmailSend">Headers and send</option>
+<option value="gmailReadSend">Read and send</option><option value="gmailTrash">Read and manage Trash</option>
+<option value="gmailTrashSend">Read, manage Trash and send</option></select></label>
+<p>Google’s modify permission includes sending. Alpha X keeps sending disabled unless chosen. New consent replaces the local grant and clears the draft.</p>
+<button id="mailAuthorize">Review Google permissions</button></details>
+<p id="mailInfo" role="status"></p><div id="headers"></div>
+<h2>New message</h2>
+<fieldset id="mailDraft"><legend id="mailFrom">Local draft · Sending unavailable</legend>
+<p id="mailReply" hidden>Threaded reply <button id="newMail" type="button">Switch to new message</button></p><label>To · one email address<input type="email" autocomplete="off" id="mailTo" maxlength="254"></label>
+<label>Subject<input autocomplete="off" id="mailSubject" maxlength="150"></label>
+<label>Message<textarea rows="6" id="mailBody" maxlength="12000"></textarea></label>
+<label>One optional attachment · PNG, JPEG or PDF up to 300 KB, UTF-8 TXT up to 12 KB<input type="file" id="mailFile" accept=".txt,.jpg,.jpeg,.png,.pdf"></label>
+<div class="row"><button id="mailRemove">Remove attachment</button><button id="mailSend" class="primary" disabled>Review send in Chat</button></div>
+<small>Draft stays in this tab. Switching accounts clears it.</small></fieldset></div>
+<!-- audit-mail --></section>
+<section hidden id="news"><h1>Daily brief</h1><p>Recent headlines from NASA and BBC general, health and technology feeds. Check dates and read the sources before sharing.</p>
+<div class="row"><button class="primary" id="fetchNews">Check now</button><label><input type="checkbox" id="daily" disabled> Daily at</label><input aria-label="Daily local time" type="time" id="time" value="09:00"><button id="saveNewsSchedule" disabled>Save schedule</button><button id="loadScheduledNews" hidden>Open scheduled brief</button></div>
+<small>Uses Windows local time while the Alpha X server runs. Scheduled checks collect headlines for review.</small><p id="newsScheduleStatus" role="status">Daily checks are off.</p><p role="status" id="report"></p><ul id="sourceStates"></ul><div id="links"></div><pre id="latest" tabindex="0"></pre><button hidden id="useDraft">Load latest news draft and graphic</button>
+<div class="box" id="editor"><h2>LinkedIn post draft</h2><label>Topic or takeaway<input id="topic" maxlength="400"></label><button id="generate">Create template draft</button>
+<label>Editable post<textarea rows="8" id="post"></textarea></label>
+<label>Attach image · JPEG or PNG up to 5 MB<input type="file" id="media" accept="image/jpeg,image/png"></label><small>Document uploads unavailable. No files sent to LinkedIn.</small>
+<div id="thumbnail" role="status"></div><button id="detach" hidden>Remove image</button>
+<button id="postReview">Review locally in Chat</button><p role="status" id="postStatus">Unapproved · unpublished</p>
+<p id="publishState" role="status">Personal publishing is disconnected.</p>
+<button hidden id="enableFollow">Review LinkedIn read permissions</button>
+<label><input type="checkbox" id="monitorPost" disabled> Check this post about every five minutes after publication</label>
+<small id="monitorHint">Unavailable without separate LinkedIn read permissions.</small>
+<button id="enableSharing" hidden>Request personal posting permission</button>
+<button class="primary" id="publishReview" disabled>Review public post in Chat</button>
+<p role="status" id="publishResult"></p>
+<h2>Post updates</h2>
+<p role="status" tabindex="-1" id="followState">No posts being checked.</p>
+<div id="postUpdates" aria-live="polite"></div>
+<button id="brief">Prepare image prompt</button>
+<label>Image prompt<textarea rows="3" id="image" maxlength="1000"></textarea></label>
+<div class="row"><button id="copyImagePrompt">Copy image prompt</button><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Open Gemini in a new tab</a></div>
+<small>Paste the reviewed prompt into Gemini if image creation is available to you. Download the image, then use Attach image above to preview it with the draft. The Gemini image API has no free tier.</small>
+<small id="imageCopyStatus" role="status"></small>
+<button id="generateImage" disabled>Generate with Cloudflare</button>
+<small id="imageStatus" role="status">Cloudflare image generation requires optional private setup.</small><small>Generated illustrations and custom uploads are for local review.</small></div></section>
+<section hidden id="profile"><h1>LinkedIn profile draft</h1><p>Draft a profile change here. One personal profile can be connected from Accounts. Profile changes and Page management are unavailable.</p><div class="row"><button data-page="mail">Show connected accounts</button><button id="compose">Draft a LinkedIn post</button></div>
+<div class="box"><label>Headline<input id="headline" maxlength="220"></label><label>About<textarea id="about" rows="8"></textarea></label><button class="primary" id="review">Review local changes</button><pre id="approved" tabindex="0" role="status"></pre></div></section>
+<section id="calendar" hidden><h1>Local calendar</h1>
+<p>In Local chat, type “important Project review on 20 May 2030 at 2:30 PM” to save automatically.</p>
+<small>Protected with your Windows profile · Local time · External sync and invitations off</small>
+<label><input type="checkbox" id="calendarReminders"> Show important event reminders in Chat while this tab is open</label>
+<div class="row"><p id="calStatus" role="status">Loading events…</p><button id="reloadPlans">Refresh</button></div>
+<template id="starIcon"><svg aria-hidden="true" focusable="false" class="icon i-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></template><div id="plans"></div><div id="legacy"></div><h2>Add an event</h2>
+<label>Event or reminder<input id="eventName" maxlength="180"></label>
+<label>When · local time<input type="datetime-local" id="when"></label>
+<button id="plan">Review in Chat</button></section>
+<footer><button id="lock">Lock this session</button> Calendar stays on this PC. Drafts clear on reload.</footer></main></body></html>
+
+
+
+
+
+

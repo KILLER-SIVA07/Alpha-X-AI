@@ -1,0 +1,14 @@
+*.exe
+*.pdb
+.env*
+*.key
+*.pem
+*.local.*
+secrets/
+logs/
+.desk-local/
+desk-render-*/
+backend/bin/
+backend/hosting/bin/
+backend/hosting/obj/
+Alpha-X-source-*.zip
